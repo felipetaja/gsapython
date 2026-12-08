@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # GSA implementation
 #
@@ -18,7 +17,7 @@ https://doi.org/10.1016/j.cpc.2006.07.012
 import numpy as np
 
 
-def visita(qv, Tqv, D):
+def visita(qv, Tqv, D, rng=None):
     """
     Funcao visita D-Dimensional, conforme referencia
     T. Schanze / Computer Physics Communications 175 (2006) 708-712.
@@ -30,15 +29,20 @@ def visita(qv, Tqv, D):
     
     qv   : Parametro de abertura da distribuicao e qv in (1, 3);
     Tqv  : Temperatura;
-    D    : Dimensao do problema.
+    D    : Dimensao do problema;
+    rng  : Gerador de numeros aleatorios (np.random.Generator). Se None,
+           usa o gerador global np.random.
     """
     p = (3.0 - qv)/(2.0 * (qv - 1.0))
     s = np.sqrt(2.0 * (qv - 1.0)) / np.power(Tqv, 1 / (3.0 - qv))
     
-    # x =  NORMAL RANDOM NUMBERS N(1,0) D-dimensional
-    x = np.random.standard_normal(D)
+    if rng is None:
+        rng = np.random
+
+    # x =  NORMAL RANDOM NUMBERS N(0,1) D-dimensional
+    x = rng.standard_normal(D)
     # u = GAMMA RANDOM NUMBER gama(1,p) 1-dimmensional
-    u = np.random.gamma(p)
+    u = rng.gamma(p)
     y = s * np.sqrt(u)
     z = x / y
     return z

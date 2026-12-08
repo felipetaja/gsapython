@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gsapython"
+dynamic = ["version"]
+description = "Generalized Simulated Annealing (Tsallis & Stariolo) for global minimization"
+readme = "README.md"
+authors = [{ name = "Felipe Tajá" }]
+requires-python = ">=3.8"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+local = ["scipy"]
+test = ["pytest", "scipy"]
+
+[project.urls]
+Homepage = "https://github.com/felipetaja/gsapython"
+
+[tool.setuptools]
+packages = ["gsapython"]
+
+[tool.setuptools.dynamic]
+version = { attr = "gsapython.__version__" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
